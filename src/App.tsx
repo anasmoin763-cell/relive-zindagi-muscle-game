@@ -12,6 +12,7 @@ import { MUSCLE_GROUPS } from './data/muscles';
 import { GROUP_ORDER, type MuscleTarget, type TreeGroup } from './data/anatomy';
 import { readUrl, urlFor } from './urlState';
 import { SCENE_COLORS, useTheme } from './theme';
+import reliveLogo from '../relive zindagi logo.jpeg';
 
 const TARGET_Y = HOME.targetY;
 type Vec3 = [number, number, number];
@@ -177,6 +178,7 @@ export default function App() {
     <div className="app">
       <header className="brandbar">
         <div className="brand-lockup">
+          <img className="brand-logo" src={reliveLogo} alt="Relive Zindagi logo" />
           <div className="brand-copy">
             <span className="brand-name">RELIVE ZINDAGI</span>
             <span className="brand-tagline">Move Better. Live Better.</span>
