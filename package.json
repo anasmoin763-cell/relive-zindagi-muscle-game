@@ -1,8 +1,8 @@
 {
-  "name": "free-muscle",
+  "name": "relive-zindagi-anatomy",
   "private": true,
   "version": "0.1.0",
-  "homepage": "https://tiralonghipol.github.io/free-muscles/",
+  "homepage": "https://anasmoin763-cell.github.io/relive-zindagi-muscle-game/",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
