@@ -96,6 +96,8 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
+  const currentQuestion = quizQuestions[questionIndex] ?? null;
+
   useEffect(() => {
     if (quizStatus !== 'running') return;
     const timer = window.setInterval(() => {
@@ -178,8 +180,6 @@ export default function App() {
     const [x, y, z] = VIEWS[view];
     controls.current?.setLookAt(x, y, z, 0, TARGET_Y, 0, true);
   };
-
-  const currentQuestion = quizQuestions[questionIndex] ?? null;
 
   return (
     <div className="app">
