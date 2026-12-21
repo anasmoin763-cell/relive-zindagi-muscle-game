@@ -100,19 +100,14 @@ export default function App() {
 
   useEffect(() => {
     if (quizStatus !== 'running') return;
-    const timer = window.setInterval(() => {
-      setSecondsLeft((current) => {
-        if (current <= 1) {
-          window.clearInterval(timer);
-          if (currentQuestion) setReviewAnswers((items) => [...items, { question: currentQuestion, answer }]);
-          setQuizStatus('finished');
-          return 0;
-        }
-        return current - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [quizStatus, answer, currentQuestion]);
+    if (secondsLeft <= 0) {
+      if (currentQuestion) setReviewAnswers((items) => [...items, { question: currentQuestion, answer }]);
+      setQuizStatus('finished');
+      return;
+    }
+    const timer = window.setTimeout(() => setSecondsLeft((current) => Math.max(0, current - 1)), 1000);
+    return () => window.clearTimeout(timer);
+  }, [quizStatus, secondsLeft, answer, currentQuestion]);
 
   const initControls = useCallback((c: CameraControls | null) => {
     if (c && !controls.current) c.setLookAt(...VIEWS.front, 0, TARGET_Y, 0, false);
