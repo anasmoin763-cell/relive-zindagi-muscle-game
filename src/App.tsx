@@ -18,6 +18,7 @@ const TARGET_Y = HOME.targetY;
 type Vec3 = [number, number, number];
 type Mode = 'explore' | 'challenge';
 type QuizStatus = 'idle' | 'running' | 'finished';
+type QuizReview = { question: QuizQuestion; answer: string | null };
 const VIEWS: Record<'front' | 'back', Vec3> = {
   front: [0, TARGET_Y, HOME.distance],
   back: [0, TARGET_Y, -HOME.distance],
@@ -55,6 +56,8 @@ export default function App() {
   const [score, setScore] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState(90);
   const [quizStatus, setQuizStatus] = useState<QuizStatus>('idle');
+  const [reviewAnswers, setReviewAnswers] = useState<QuizReview[]>([]);
+  const [showReview, setShowReview] = useState(false);
   const controls = useRef<CameraControls | null>(null);
   const pendingExercise = useRef(initialUrl.exerciseId);
   const exercisesRef = useRef<Exercise[] | null>(null);
@@ -99,6 +102,7 @@ export default function App() {
       setSecondsLeft((current) => {
         if (current <= 1) {
           window.clearInterval(timer);
+          if (currentQuestion) setReviewAnswers((items) => [...items, { question: currentQuestion, answer }]);
           setQuizStatus('finished');
           return 0;
         }
@@ -106,7 +110,7 @@ export default function App() {
       });
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [quizStatus]);
+  }, [quizStatus, answer, currentQuestion]);
 
   const initControls = useCallback((c: CameraControls | null) => {
     if (c && !controls.current) c.setLookAt(...VIEWS.front, 0, TARGET_Y, 0, false);
@@ -143,6 +147,8 @@ export default function App() {
     setQuestionIndex(0);
     setAnswer(null);
     setScore(0);
+    setReviewAnswers([]);
+    setShowReview(false);
     setSecondsLeft(90);
     setSelected(questions[0].target);
     setOpenExercise(null);
@@ -157,6 +163,7 @@ export default function App() {
   };
 
   const nextQuestion = () => {
+    if (currentQuestion) setReviewAnswers((items) => [...items, { question: currentQuestion, answer }]);
     if (questionIndex >= quizQuestions.length - 1) {
       setQuizStatus('finished');
       return;
@@ -287,6 +294,10 @@ export default function App() {
             onChoose={chooseAnswer}
             onNext={nextQuestion}
             onExplore={() => setMode('explore')}
+            canStart={tree !== null && tree.reduce((count, group) => count + group.muscles.length, 0) >= 4}
+            reviewAnswers={reviewAnswers}
+            showReview={showReview}
+            onReview={() => setShowReview((value) => !value)}
           />
         )}
       </main>
