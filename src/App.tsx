@@ -101,7 +101,10 @@ export default function App() {
   useEffect(() => {
     if (quizStatus !== 'running') return;
     if (secondsLeft <= 0) {
-      if (currentQuestion) setReviewAnswers((items) => [...items, { question: currentQuestion, answer }]);
+      if (currentQuestion) {
+        setReviewAnswers((items) => [...items, { question: currentQuestion, answer }]);
+        setSelected(currentQuestion.target);
+      }
       setQuizStatus('finished');
       return;
     }
@@ -147,7 +150,7 @@ export default function App() {
     setReviewAnswers([]);
     setShowReview(false);
     setSecondsLeft(90);
-    setSelected(questions[0].target);
+    setSelected(null);
     setOpenExercise(null);
     setQuizStatus('running');
     setMode('challenge');
@@ -156,7 +159,9 @@ export default function App() {
   const chooseAnswer = (choice: string) => {
     if (quizStatus !== 'running' || answer !== null) return;
     setAnswer(choice);
-    if (choice === quizQuestions[questionIndex]?.target.label) setScore((value) => value + 10);
+    const question = quizQuestions[questionIndex];
+    if (question) setSelected(question.target);
+    if (choice === question?.target.label) setScore((value) => value + 10);
   };
 
   const nextQuestion = () => {
@@ -168,7 +173,7 @@ export default function App() {
     const next = questionIndex + 1;
     setQuestionIndex(next);
     setAnswer(null);
-    setSelected(quizQuestions[next].target);
+    setSelected(null);
   };
 
   const goTo = (view: keyof typeof VIEWS) => {
