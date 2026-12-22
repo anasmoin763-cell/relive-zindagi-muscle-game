@@ -29,3 +29,6 @@ The production build is generated in `dist/`. GitHub Actions checks pull request
 - **Application framework:** React, Three.js, React Three Fiber, and drei.
 
 Relive Zindagi branding and interface presentation are separate from the third-party anatomy model and exercise data. See [LICENSE](LICENSE) and the upstream projects for full terms.
+
+
+In Muscle Challenge mode, the muscle directory is hidden while the target muscle remains highlighted on the 3D model, so learners cannot use the directory as an answer key.
