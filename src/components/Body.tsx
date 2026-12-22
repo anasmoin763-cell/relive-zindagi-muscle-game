@@ -18,6 +18,7 @@ interface BodyProps {
   highlight: Highlight;
   /** Hover coming from outside the canvas (the muscle tree). */
   externalHover: MuscleTarget | null;
+  allowHoverHighlight: boolean;
   onSelect: (target: Required<MuscleTarget>) => void;
   onHover: (target: Required<MuscleTarget> | null) => void;
   onTree: (tree: TreeGroup[]) => void;
@@ -80,7 +81,7 @@ function targetOf(o: THREE.Object3D): Required<MuscleTarget> | null {
 const matches = (t: MuscleTarget | null, group: MuscleGroupId, label: string) =>
   !!t && t.group === group && (!t.label || t.label === label);
 
-export function Body({ selected, highlight, externalHover, onSelect, onHover, onTree }: BodyProps) {
+export function Body({ selected, highlight, externalHover, allowHoverHighlight, onSelect, onHover, onTree }: BodyProps) {
   const { scene } = useGLTF(MODEL_URL, DRACO_URL);
   const [hovered, setHovered] = useState<MuscleGroupId | null>(null);
   const hoveredMesh = useRef<THREE.Object3D | null>(null);
@@ -131,7 +132,7 @@ export function Body({ selected, highlight, externalHover, onSelect, onHover, on
         return selected.label === label ? 'focus' : 'groupDimmed';
       }
       if (highlight[group]) return highlight[group]!;
-      if (hovered === group || matches(externalHover, group, label)) return 'hover';
+      if (allowHoverHighlight && (hovered === group || matches(externalHover, group, label))) return 'hover';
       return 'base';
     };
     for (const m of meshes) {
@@ -139,7 +140,7 @@ export function Body({ selected, highlight, externalHover, onSelect, onHover, on
       const look = group ? lookFor(group, label) : kind === 'bone' ? 'bone' : 'other';
       m.material = (ghosts.has(m) ? GHOSTS : MATERIALS)[look];
     }
-  }, [meshes, selected, highlight, hovered, externalHover, ghosts]);
+  }, [meshes, selected, highlight, hovered, externalHover, allowHoverHighlight, ghosts]);
 
   // A ghosted mesh lets the pointer through only where the selected muscle shows behind it;
   // elsewhere it stays clickable, so neighbours of the selection can still be picked.
@@ -154,8 +155,8 @@ export function Body({ selected, highlight, externalHover, onSelect, onHover, on
     if (mesh === hoveredMesh.current) return;
     hoveredMesh.current = mesh;
     const target = mesh ? targetOf(mesh) : null;
-    setHovered(target?.group ?? null);
-    onHover(target);
+    setHovered(allowHoverHighlight ? target?.group ?? null : null);
+    onHover(allowHoverHighlight ? target : null);
     document.body.style.cursor = target ? 'pointer' : 'auto';
   };
 
