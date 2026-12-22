@@ -12,7 +12,7 @@ import { MUSCLE_GROUPS } from './data/muscles';
 import { GROUP_ORDER, type MuscleTarget, type TreeGroup } from './data/anatomy';
 import { readUrl, urlFor } from './urlState';
 import { SCENE_COLORS, useTheme } from './theme';
-import cosmicLogo from '../public/cosmic-ai-logo.webp';
+const cosmicLogo = `${import.meta.env.BASE_URL}cosmic-ai-logo.webp`;
 
 const TARGET_Y = HOME.targetY;
 type Vec3 = [number, number, number];
