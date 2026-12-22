@@ -150,7 +150,7 @@ export default function App() {
     setReviewAnswers([]);
     setShowReview(false);
     setSecondsLeft(90);
-    setSelected(null);
+    setSelected(questions[0].target);
     setOpenExercise(null);
     setQuizStatus('running');
     setMode('challenge');
@@ -173,7 +173,7 @@ export default function App() {
     const next = questionIndex + 1;
     setQuestionIndex(next);
     setAnswer(null);
-    setSelected(null);
+    setSelected(quizQuestions[next].target);
   };
 
   const goTo = (view: keyof typeof VIEWS) => {
@@ -202,14 +202,16 @@ export default function App() {
       </header>
 
       <main className={selected ? 'workspace has-selection' : 'workspace'}>
-        <MuscleTree
-          tree={shownTree}
-          selected={selected}
-          open={treeOpen}
-          onSelect={selectMuscle}
-          onHover={setTreeHover}
-          onClose={() => setTreeOpen(false)}
-        />
+        {mode === 'explore' && (
+          <MuscleTree
+            tree={shownTree}
+            selected={selected}
+            open={treeOpen}
+            onSelect={selectMuscle}
+            onHover={setTreeHover}
+            onClose={() => setTreeOpen(false)}
+          />
+        )}
         <section className="viewport" aria-label="Interactive 3D anatomy model">
           <ErrorBoundary fallback={(e) => <ViewportError error={e} />} onError={() => setModelFailed(true)}>
             <Canvas camera={{ position: VIEWS.front, fov: 35 }} dpr={[1, 2]}>
@@ -242,7 +244,7 @@ export default function App() {
           </ErrorBoundary>
 
           <div className="view-buttons">
-            <button className="tree-open" onClick={() => setTreeOpen(true)}>☰ Muscles</button>
+            {mode === 'explore' && <button className="tree-open" onClick={() => setTreeOpen(true)}>☰ Muscles</button>}
             <button
               className="theme-toggle"
               onClick={toggleTheme}
