@@ -31,9 +31,9 @@ export function ChallengePanel(p: Props) {
     <aside className="panel challenge-panel">
       <div className="challenge-eyebrow">RELIVE ZINDAGI · DPT LEARNING</div>
       <h1>Muscle Challenge</h1>
-      <p className="muted">Put your anatomy knowledge to the test. Identify each highlighted muscle on the interactive 3D model.</p>
+      <p className="muted">Put your anatomy knowledge to the test. Identify each muscle using the interactive 3D model.</p>
       <div className="challenge-stats"><div><strong>10</strong><span>Questions</span></div><div><strong>90 sec</strong><span>Time limit</span></div><div><strong>100</strong><span>Max points</span></div></div>
-      <div className="challenge-instructions"><h2>How to play</h2><ol><li>Look at the highlighted muscle on the 3D body.</li><li>Choose its correct anatomical name.</li><li>Get 10 points for every correct answer.</li></ol></div>
+      <div className="challenge-instructions"><h2>How to play</h2><ol><li>Study the 3D body and identify the muscle being asked about.</li><li>Choose its correct anatomical name.</li><li>After you answer, the correct muscle will be highlighted for learning.</li></ol></div>
       <button className="primary-action" onClick={onStart} disabled={!canStart}>{canStart ? 'Start challenge →' : 'Loading muscle data…'}</button>
       {!canStart && <p className="challenge-note" role="status">The 3D muscle list is still loading. The challenge will become available when its selectable muscle targets are ready.</p>}
       <button className="secondary-action" onClick={onExplore}>Back to Explore Anatomy</button>
@@ -83,8 +83,8 @@ export function ChallengePanel(p: Props) {
       <div className="challenge-topline"><div className="challenge-eyebrow">MUSCLE CHALLENGE</div><div className={secondsLeft <= 15 ? 'timer urgent' : 'timer'}>◷ {secondsLeft}s</div></div>
       <div className="progress-meta"><span>QUESTION {questionNumber} OF {totalQuestions}</span><strong>{score} PTS</strong></div>
       <div className="progress-track"><span style={{ width: `${progress}%` }} /></div>
-      <h1>Which muscle is highlighted?</h1>
-      <p className="muted">Study the turquoise highlight on the 3D model, then select the correct name below.</p>
+      <h1>Which muscle is shown?</h1>
+      <p className="muted">Identify the muscle on the 3D model, then select the correct anatomical name below.</p>
       <div className="answer-list">
         {question?.options.map((option, index) => {
           const isCorrect = option === correct;
@@ -102,7 +102,7 @@ export function ChallengePanel(p: Props) {
         <p><b>{group.name}</b> · {group.anatomy}</p><p>{group.description}</p>
       </div>}
       {answer !== null && <button className="primary-action" onClick={onNext}>{questionNumber >= totalQuestions ? 'View result' : 'Next question'} →</button>}
-      <p className="challenge-note">Rotate or zoom the 3D model to inspect the highlighted structure.</p>
+      <p className="challenge-note">The correct muscle will be highlighted after you submit your answer.</p>
     </aside>
   );
 }
