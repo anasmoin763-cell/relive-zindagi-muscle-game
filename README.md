@@ -1,34 +1,34 @@
-# Relive Zindagi — 3D Anatomy & Muscle Challenge
+# Cosmic Anatomy
 
-**Move Better. Live Better.**
+**See Every Fiber. Master Every Move.**
 
-An interactive anatomy learning experience for physiotherapy and DPT students. Explore the muscular system in 3D, inspect individual selectable muscles, browse related exercises, and test anatomy knowledge in a timed quiz.
+Explore Human Anatomy. Understand Muscles. Master Movement.
 
-**Live website:** https://anasmoin763-cell.github.io/relive-zindagi-muscle-game/
+Cosmic Anatomy is an interactive 3D musculoskeletal learning platform built to connect anatomical structure, movement mechanics, and exercise guidance in one clean workspace.
 
-## Learning modes
+## Learning areas
 
-- **Explore Anatomy:** rotate and zoom the 3D muscular model, select muscles from the model or muscle list, and browse related exercises and exercise demonstrations.
-- **Muscle Challenge:** identify highlighted muscles from multiple-choice options, work through a 90-second challenge, receive instant feedback, and review answers at the end.
-- **Responsive layout:** designed for desktop and mobile browsers.
+- **Muscle Explorer:** explore the human muscular system in an interactive 3D model.
+- **Targeted exercise guides:** browse exercise instructions and related video resources.
+- **Muscle Challenge:** identify highlighted muscles through timed questions and review answers.
+
+## Technology and credits
+
+Built with React, Three.js, React Three Fiber, and drei. The 3D anatomy model is from Z-Anatomy (CC BY-SA 4.0). Exercise data and media are sourced from the credited upstream project; see the project licence and source notices.
 
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
+```
+
+Production build:
+
+```bash
 npm run build
 ```
 
-The production build is generated in `dist/`. GitHub Actions checks pull requests and publishes pushes to `main` through GitHub Pages.
+Live platform: https://anasmoin763-cell.github.io/relive-zindagi-muscle-game/
 
-## Credits and third-party content
-
-- **3D anatomy model:** derived from [Z-Anatomy](https://www.z-anatomy.com/) and distributed under **CC BY-SA 4.0**. The in-app attribution is retained; derivatives of the model must comply with the same license.
-- **Exercise data:** sourced from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), which provides the exercise dataset under its stated public-domain terms.
-- **Application framework:** React, Three.js, React Three Fiber, and drei.
-
-Relive Zindagi branding and interface presentation are separate from the third-party anatomy model and exercise data. See [LICENSE](LICENSE) and the upstream projects for full terms.
-
-
-In Muscle Challenge mode, the muscle directory is hidden while the target muscle remains highlighted on the 3D model, so learners cannot use the directory as an answer key.
+© Cosmic Anatomy — Built by Hafiz Muhammed Anas (Cosmic AI)
