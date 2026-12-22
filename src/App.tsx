@@ -12,11 +12,11 @@ import { MUSCLE_GROUPS } from './data/muscles';
 import { GROUP_ORDER, type MuscleTarget, type TreeGroup } from './data/anatomy';
 import { readUrl, urlFor } from './urlState';
 import { SCENE_COLORS, useTheme } from './theme';
-import reliveLogo from '../relive zindagi logo.jpeg';
+import cosmicLogo from '../public/cosmic-ai-logo.webp';
 
 const TARGET_Y = HOME.targetY;
 type Vec3 = [number, number, number];
-type Mode = 'explore' | 'challenge';
+type Mode = 'home' | 'explore' | 'challenge' | 'about';
 type QuizStatus = 'idle' | 'running' | 'finished';
 type QuizReview = { question: QuizQuestion; answer: string | null };
 const VIEWS: Record<'front' | 'back', Vec3> = {
@@ -36,7 +36,7 @@ function shuffled<T>(items: T[]): T[] {
 export default function App() {
   const [initialUrl] = useState(readUrl);
   const { theme, toggle: toggleTheme } = useTheme();
-  const [mode, setMode] = useState<Mode>('explore');
+  const [mode, setMode] = useState<Mode>('home');
   const [selected, setSelected] = useState<MuscleTarget | null>(initialUrl.selected);
   const [hovered, setHovered] = useState<Required<MuscleTarget> | null>(null);
   const [treeHover, setTreeHover] = useState<MuscleTarget | null>(null);
@@ -185,22 +185,57 @@ export default function App() {
     <div className="app">
       <header className="brandbar">
         <div className="brand-lockup">
-          <img className="brand-logo" src={reliveLogo} alt="Relive Zindagi logo" />
+          <img className="brand-logo" src={cosmicLogo} alt="Cosmic AI original logo" />
           <div className="brand-copy">
-            <span className="brand-name">RELIVE ZINDAGI</span>
-            <span className="brand-tagline">Move Better. Live Better.</span>
+            <span className="brand-name">COSMIC ANATOMY</span>
+            <span className="brand-tagline">See Every Fiber. Master Every Move.</span>
           </div>
         </div>
-        <nav className="mode-nav" aria-label="Learning modes">
-          <button className={mode === 'explore' ? 'mode-tab active' : 'mode-tab'} onClick={() => setMode('explore')}>
-            Explore Anatomy
-          </button>
-          <button className={mode === 'challenge' ? 'mode-tab active' : 'mode-tab'} onClick={() => setMode('challenge')}>
-            Muscle Challenge
-          </button>
+        <nav className="mode-nav" aria-label="Main navigation">
+          <button className={mode === 'home' ? 'mode-tab active' : 'mode-tab'} onClick={() => setMode('home')}>Home</button>
+          <button className={mode === 'explore' ? 'mode-tab active' : 'mode-tab'} onClick={() => setMode('explore')}>Muscle Explorer</button>
+          <button className={mode === 'challenge' ? 'mode-tab active' : 'mode-tab'} onClick={() => setMode('challenge')}>Muscle Challenge</button>
+          <button className={mode === 'about' ? 'mode-tab active' : 'mode-tab'} onClick={() => setMode('about')}>About</button>
         </nav>
       </header>
 
+      {mode === 'home' ? (
+        <main className="landing-page">
+          <section className="hero">
+            <div className="hero-copy">
+              <span className="hero-kicker">INTERACTIVE 3D ANATOMY LEARNING</span>
+              <h1>Explore Human Anatomy. <em>Understand Muscles.</em> Master Movement.</h1>
+              <p>Interactive 3D muscular exploration, targeted exercise guides, and real-time muscle identification challenges for DPT, rehab, and anatomy learners.</p>
+              <div className="hero-actions">
+                <button className="primary-action" onClick={() => setMode('explore')}>Explore Muscle Anatomy</button>
+                <button className="secondary-action" onClick={() => setMode('challenge')}>Start Muscle Challenge</button>
+              </div>
+            </div>
+            <div className="hero-visual">
+              <img src={cosmicLogo} alt="Cosmic AI logo" />
+              <span>See Every Fiber. Master Every Move.</span>
+            </div>
+          </section>
+          <section className="home-about">
+            <span className="hero-kicker">ABOUT COSMIC ANATOMY</span>
+            <h2>Learn anatomy through structure, movement and practice.</h2>
+            <p>Cosmic Anatomy is an interactive 3D musculoskeletal learning platform built to connect anatomical structure, movement mechanics, and exercise guidance in one clean workspace.</p>
+            <button className="link-action" onClick={() => setMode('about')}>Discover the platform →</button>
+          </section>
+          <footer className="site-footer">© Cosmic Anatomy — Built by Hafiz Muhammed Anas (Cosmic AI)</footer>
+        </main>
+      ) : mode === 'about' ? (
+        <main className="about-page">
+          <span className="hero-kicker">ABOUT THE PLATFORM</span>
+          <h1>Cosmic Anatomy</h1>
+          <p>Cosmic Anatomy is an interactive 3D musculoskeletal learning platform built to connect anatomical structure, movement mechanics, and exercise guidance in one clean workspace.</p>
+          <div className="about-actions">
+            <button className="primary-action" onClick={() => setMode('explore')}>Open Muscle Explorer</button>
+            <button className="secondary-action" onClick={() => setMode('challenge')}>Try Muscle Challenge</button>
+          </div>
+          <footer className="site-footer">© Cosmic Anatomy — Built by Hafiz Muhammed Anas (Cosmic AI)</footer>
+        </main>
+      ) : (
       <main className={selected ? 'workspace has-selection' : 'workspace'}>
         {mode === 'explore' && (
           <MuscleTree
@@ -304,6 +339,7 @@ export default function App() {
           />
         )}
       </main>
+      )}
     </div>
   );
 }
