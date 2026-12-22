@@ -222,7 +222,8 @@ export default function App() {
                 <Body
                   selected={selected}
                   highlight={highlight}
-                  externalHover={treeHover}
+                  externalHover={mode === 'explore' ? treeHover : null}
+                  allowHoverHighlight={mode === 'explore'}
                   onSelect={mode === 'explore' ? selectMuscle : () => undefined}
                   onHover={setHovered}
                   onTree={setTree}
