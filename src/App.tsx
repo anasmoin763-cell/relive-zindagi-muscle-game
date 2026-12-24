@@ -18,7 +18,7 @@ const TARGET_Y = HOME.targetY;
 type Vec3 = [number, number, number];
 type Mode = 'home' | 'explore' | 'challenge' | 'about';
 type QuizStatus = 'idle' | 'running' | 'finished';
-type QuizReview = { question: QuizQuestion; answer: string | null };
+type QuizReview = { question: QuizQuestion; answer: string | null };\ntype Difficulty = 'Easy' | 'Intermediate' | 'Hard';\ntype ChallengeQuestion = QuizQuestion & { difficulty: Difficulty };
 const VIEWS: Record<'front' | 'back', Vec3> = {
   front: [0, TARGET_Y, HOME.distance],
   back: [0, TARGET_Y, -HOME.distance],
@@ -50,7 +50,7 @@ export default function App() {
   const [openExercise, setOpenExercise] = useState<Exercise | null>(null);
   const [exercises, setExercises] = useState<Exercise[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [quizQuestions, setQuizQuestions] = useState<QuizQuestion[]>([]);
+  const [quizQuestions, setQuizQuestions] = useState<ChallengeQuestion[]>([]);\n  const [streak, setStreak] = useState(0);\n  const [bestStreak, setBestStreak] = useState(0);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answer, setAnswer] = useState<string | null>(null);
   const [score, setScore] = useState(0);
@@ -137,19 +137,41 @@ export default function App() {
     );
     const unique = [...new Map(pool.map((item) => [item.label, item])).values()];
     if (unique.length < 4) return;
-    const targets = shuffled(unique).slice(0, Math.min(10, unique.length));
-    const questions = targets.map((target) => {
-      const distractors = shuffled(unique.filter((item) => item.label !== target.label))
-        .slice(0, 3).map((item) => item.label);
-      return { target, options: shuffled([target.label, ...distractors]) };
-    });
+
+    // Every question is sourced from a real selectable label in the loaded 3D model.
+    const commonNames = /^(biceps brachii|triceps brachii|deltoid|pectoralis major|trapezius|latissimus dorsi|rectus abdominis|gluteus maximus|gastrocnemius|soleus|tibialis anterior|rectus femoris)$/i;
+    const easyPool = unique.filter((item) => commonNames.test(item.label.trim()));
+    const mediumPool = unique.filter((item) => !commonNames.test(item.label.trim()));
+    const pick = (source: typeof unique, count: number, fallback: typeof unique) =>
+      shuffled(source.length >= count ? source : [...source, ...fallback.filter((x) => !source.some((s) => s.label === x.label))]).slice(0, count);
+
+    const easy = pick(easyPool, 3, unique);
+    const used = new Set(easy.map((x) => x.label));
+    const intermediate = pick(mediumPool.filter((x) => !used.has(x.label)), 3, unique.filter((x) => !used.has(x.label)));
+    intermediate.forEach((x) => used.add(x.label));
+    const hard = pick(unique.filter((x) => !used.has(x.label)), 4, unique.filter((x) => !used.has(x.label)));
+    const tiers = [...easy.map((target) => ({ target, difficulty: 'Easy' as const })),
+      ...intermediate.map((target) => ({ target, difficulty: 'Intermediate' as const })),
+      ...hard.map((target) => ({ target, difficulty: 'Hard' as const }))];
+
+    const questions: ChallengeQuestion[] = tiers.map(({ target, difficulty }) => {
+      const sameGroup = unique.filter((item) => item.group === target.group && item.label !== target.label);
+      const otherMuscles = unique.filter((item) => item.label !== target.label && item.group !== target.group);
+      const distractors = shuffled(difficulty === 'Hard' && sameGroup.length >= 3 ? sameGroup :
+        difficulty === 'Easy' ? otherMuscles : [...sameGroup, ...otherMuscles]).slice(0, 3).map((item) => item.label);
+      return { target, difficulty, options: shuffled([target.label, ...distractors]) };
+    }).filter((question) => question.options.length === 4);
+
+    if (questions.length < 4) return;
     setQuizQuestions(questions);
     setQuestionIndex(0);
     setAnswer(null);
     setScore(0);
+    setStreak(0);
+    setBestStreak(0);
     setReviewAnswers([]);
     setShowReview(false);
-    setSecondsLeft(90);
+    setSecondsLeft(120);
     setSelected(questions[0].target);
     setOpenExercise(null);
     setQuizStatus('running');
@@ -161,7 +183,7 @@ export default function App() {
     setAnswer(choice);
     const question = quizQuestions[questionIndex];
     if (question) setSelected(question.target);
-    if (choice === question?.target.label) setScore((value) => value + 10);
+    if (choice === question?.target.label) {\n      setScore((value) => value + (question.difficulty === 'Easy' ? 5 : question.difficulty === 'Intermediate' ? 10 : 15));\n      setStreak((value) => { const next = value + 1; setBestStreak((best) => Math.max(best, next)); return next; });\n    } else {\n      setStreak(0);\n    }
   };
 
   const nextQuestion = () => {
