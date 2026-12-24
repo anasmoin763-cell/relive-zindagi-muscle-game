@@ -183,7 +183,7 @@ export default function App() {
     setAnswer(choice);
     const question = quizQuestions[questionIndex];
     if (question) setSelected(question.target);
-    if (choice === question?.target.label) {\n      setScore((value) => value + (question.difficulty === 'Easy' ? 5 : question.difficulty === 'Intermediate' ? 10 : 15));\n      setStreak((value) => { const next = value + 1; setBestStreak((best) => Math.max(best, next)); return next; });\n    } else {\n      setStreak(0);\n    }
+    if (choice === question?.target.label) {\n      setScore((value) => value + (question.difficulty === 'Easy' ? 5 : question.difficulty === 'Intermediate' ? 10 : 15));\n      const nextStreak = streak + 1;\n      setStreak(nextStreak);\n      setBestStreak((best) => Math.max(best, nextStreak));\n    } else {\n      setStreak(0);\n    }
   };
 
   const nextQuestion = () => {
