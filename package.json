@@ -2,7 +2,7 @@
   "name": "cosmic-anatomy",
   "private": true,
   "version": "0.1.0",
-  "homepage": "https://anasmoin763-cell.github.io/relive-zindagi-muscle-game/",
+  "homepage": "https://anasmoin763-cell.github.io/cosmic-anatomy/",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
