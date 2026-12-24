@@ -29,6 +29,6 @@ Production build:
 npm run build
 ```
 
-Live platform: https://anasmoin763-cell.github.io/relive-zindagi-muscle-game/
+Live platform: https://anasmoin763-cell.github.io/cosmic-anatomy/
 
 © Cosmic Anatomy — Built by Hafiz Muhammed Anas (Cosmic AI)
