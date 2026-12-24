@@ -18,7 +18,9 @@ const TARGET_Y = HOME.targetY;
 type Vec3 = [number, number, number];
 type Mode = 'home' | 'explore' | 'challenge' | 'about';
 type QuizStatus = 'idle' | 'running' | 'finished';
-type QuizReview = { question: QuizQuestion; answer: string | null };\ntype Difficulty = 'Easy' | 'Intermediate' | 'Hard';\ntype ChallengeQuestion = QuizQuestion & { difficulty: Difficulty };
+type QuizReview = { question: QuizQuestion; answer: string | null };
+type Difficulty = 'Easy' | 'Intermediate' | 'Hard';
+type ChallengeQuestion = QuizQuestion & { difficulty: Difficulty };
 const VIEWS: Record<'front' | 'back', Vec3> = {
   front: [0, TARGET_Y, HOME.distance],
   back: [0, TARGET_Y, -HOME.distance],
@@ -50,7 +52,9 @@ export default function App() {
   const [openExercise, setOpenExercise] = useState<Exercise | null>(null);
   const [exercises, setExercises] = useState<Exercise[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [quizQuestions, setQuizQuestions] = useState<ChallengeQuestion[]>([]);\n  const [streak, setStreak] = useState(0);\n  const [bestStreak, setBestStreak] = useState(0);
+  const [quizQuestions, setQuizQuestions] = useState<ChallengeQuestion[]>([]);
+  const [streak, setStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(0);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answer, setAnswer] = useState<string | null>(null);
   const [score, setScore] = useState(0);
@@ -183,7 +187,14 @@ export default function App() {
     setAnswer(choice);
     const question = quizQuestions[questionIndex];
     if (question) setSelected(question.target);
-    if (choice === question?.target.label) {\n      setScore((value) => value + (question.difficulty === 'Easy' ? 5 : question.difficulty === 'Intermediate' ? 10 : 15));\n      const nextStreak = streak + 1;\n      setStreak(nextStreak);\n      setBestStreak((best) => Math.max(best, nextStreak));\n    } else {\n      setStreak(0);\n    }
+    if (choice === question?.target.label) {
+      setScore((value) => value + (question.difficulty === 'Easy' ? 5 : question.difficulty === 'Intermediate' ? 10 : 15));
+      const nextStreak = streak + 1;
+      setStreak(nextStreak);
+      setBestStreak((best) => Math.max(best, nextStreak));
+    } else {
+      setStreak(0);
+    }
   };
 
   const nextQuestion = () => {
