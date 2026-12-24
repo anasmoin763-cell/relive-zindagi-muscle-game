@@ -29,7 +29,7 @@ export function ChallengePanel(p: Props) {
 
   if (status === 'idle') return (
     <aside className="panel challenge-panel">
-      <div className="challenge-eyebrow">RELIVE ZINDAGI · DPT LEARNING</div>
+      <div className="challenge-eyebrow">COSMIC ANATOMY · MUSCLE LEARNING</div>
       <h1>Muscle Challenge</h1>
       <p className="muted">Put your anatomy knowledge to the test. Identify each muscle using the interactive 3D model.</p>
       <div className="challenge-stats"><div><strong>10</strong><span>Questions</span></div><div><strong>90 sec</strong><span>Time limit</span></div><div><strong>100</strong><span>Max points</span></div></div>
